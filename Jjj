@@ -1,0 +1,158 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "math for brainrot | by botakhubs",
+   LoadingTitle = "math for brainrot",
+   LoadingSubtitle = "by botak hubs",
+   ConfigurationSaving = {
+      Enabled = false,
+   },
+   Discord = {
+      Enabled = false,
+   },
+   KeySystem = false
+})
+
+local MainTab = Window:CreateTab("Main", nil)
+local TeleportTab = Window:CreateTab("Teleports", nil)
+local PlayerTab = Window:CreateTab("Player", nil)
+
+-- // MAIN TAB (Farming & Upgrades) // --
+
+local autoCollect = false
+MainTab:CreateToggle({
+   Name = "collect money",
+   CurrentValue = false,
+   Flag = "CollectMoneyToggle",
+   Callback = function(Value)
+      autoCollect = Value
+      if autoCollect then
+         spawn(function()
+            while autoCollect do
+               task.wait(0.1)
+               for i = 1, 100 do
+                   if not autoCollect then break end
+                   local args = { tostring(i) }
+                   game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("CollectStandCash"):FireServer(unpack(args))
+               end
+            end
+         end)
+      end
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "sell all",
+   Callback = function()
+      game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("SellAllBrainrots"):FireServer()
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "10 speeds up",
+   Callback = function()
+      local args = { 10 }
+      game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("BuySpeed"):FireServer(unpack(args))
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "5 speed up",
+   Callback = function()
+      local args = { 5 }
+      game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("BuySpeed"):FireServer(unpack(args))
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "1 speed up",
+   Callback = function()
+      local args = { 1 }
+      game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("BuySpeed"):FireServer(unpack(args))
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "rebirth",
+   Callback = function()
+      game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Rebirth"):FireServer()
+   end,
+})
+
+-- // TELEPORT TAB (Instant CFrames) // --
+
+TeleportTab:CreateButton({
+   Name = "free brainrot zones",
+   Callback = function()
+      game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(983.008118, 43.4300232, -773.908447, 0.633953929, 0, 0.773370802, 0, 1, 0, -0.773370802, 0, 0.633953929)
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "instant",
+   Callback = function()
+      game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(567.603638, 37.4999962, -660.949341, 0, 0, 1, 0, 1, -0, -1, 0, 0)
+   end,
+})
+
+TeleportTab:CreateButton({
+   Name = "heanvly zones",
+   Callback = function()
+      game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(2667.82178, 49.4135208, -661.917236, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+   end,
+})
+
+-- // PLAYER TAB (Mods & Sliders) // --
+
+local instantInteractEnabled = false
+PlayerTab:CreateToggle({
+   Name = "Instant Interact",
+   CurrentValue = false,
+   Flag = "InstantInteract",
+   Callback = function(Value)
+      instantInteractEnabled = Value
+      spawn(function()
+         while instantInteractEnabled do
+            task.wait(1) 
+            for _, prompt in pairs(workspace:GetDescendants()) do
+               if prompt:IsA("ProximityPrompt") then
+                  prompt.HoldDuration = 0
+               end
+            end
+         end
+      end)
+   end,
+})
+
+PlayerTab:CreateSlider({
+   Name = "WalkSpeed",
+   Range = {1, 900},
+   Increment = 1,
+   Suffix = "Speed",
+   CurrentValue = 16,
+   Flag = "SpeedSlider",
+   Callback = function(Value)
+      if game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("Humanoid") then
+         game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+      end
+   end,
+})
+
+local infJumpEnabled = false
+PlayerTab:CreateToggle({
+   Name = "Infinite Jump",
+   CurrentValue = false,
+   Flag = "InfJumpToggle",
+   Callback = function(Value)
+      infJumpEnabled = Value
+   end,
+})
+
+game:GetService("UserInputService").JumpRequest:Connect(function()
+   if infJumpEnabled and game.Players.LocalPlayer.Character then
+      local humanoid = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+      if humanoid then
+         humanoid:ChangeState("Jumping")
+      end
+   end
+end)
